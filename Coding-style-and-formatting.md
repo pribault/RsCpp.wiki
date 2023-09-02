@@ -12,3 +12,27 @@ If clang-format is not provided by your IDE you can find installers and source c
 
 ## How to integrate clang-format to git
 Clang-format can be integrated to git in order to automatically check coding style before making any commit.
+To do so you can create the pre-commit file inside the .git/hooks folder relative to the project directory with the following content:
+```bash
+#!/bin/bash
+
+output=$(git clang-format --diff --staged -q)
+
+if [[ -n ${output} ]]
+then
+        echo "   __                           _                                _ "
+        echo "  / _|                         | |                              | |"
+        echo " | |_ ___  _ __ _ __ ___   __ _| |_    ___ _ __ _ __ ___  _ __  | |"
+        echo " |  _/ _ \| '__| '_ \` _ \\ / _\` | __|  / _ \ '__| '__/ _ \| '__| | |"
+        echo " | || (_) | |  | | | | | | (_| | |_  |  __/ |  | | | (_) | |    |_|"
+        echo " |_| \___/|_|  |_| |_| |_|\__,_|\__|  \___|_|  |_|  \___/|_|    (_)"
+        echo ""
+        echo ""
+        echo "${output}"
+        exit 1
+fi
+```
+
+If the code you want to commit contains format error, your git commit command will fail and display the detailed format errors.
+
+This exemple uses bash, feel free to implement this script in your favorite scripting language.
